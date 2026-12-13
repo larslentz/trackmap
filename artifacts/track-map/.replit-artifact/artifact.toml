@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Track Map"
+description = "A 100% client-side audio arrangement and event-mapping studio app for listening to local audio files, logging instruments/sections/sound events with keyboard shortcuts and waveform regions, inspecting them in a sortable arrangement table and a synced horizontal Gantt timeline, and exporting to CSV, JSON, and PNG."
+version = "1.0.0"
+id = "artifacts/track-map"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19944
+
+[services.development]
+run = "pnpm --filter @workspace/track-map run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/track-map", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/track-map/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19944"
+BASE_PATH = "/"

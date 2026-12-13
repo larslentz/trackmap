@@ -1,0 +1,39 @@
+Build a single-page client-side web app called "Track Map" for listening to an audio file and mapping out when instruments, sections, and sound events enter and exit.
+
+Tech & Constraints:
+- React + Vite + TypeScript, clean dark studio UI.
+- 100% client-side in the browser. Do NOT upload audio files to a server.
+- No login, no accounts, no database, no paid APIs, no AI auto-detection.
+- Use WaveSurfer.js v7 (with its Regions plugin) for waveform rendering and playback, or a clean HTML5 Audio + Canvas waveform if simpler.
+- Persist project notes automatically in localStorage, plus support JSON save/load so sessions can be reopened later.
+
+Core Workflow & Features:
+1. Audio Import & Transport:
+   - Drag-and-drop or file picker for WAV, MP3, FLAC, OGG, and M4A.
+   - Waveform display with zoom, click-to-seek, current time / total duration (mm:ss.s), play/pause (Spacebar), skip back/forward 5s (Left/Right arrows), and playback speed (0.5x, 0.75x, 1x, 1.25x, 1.5x).
+
+2. Fast Event Logging (while listening):
+   - "Mark Start" (shortcut: I) captures the current playhead as Start Time; "Mark End" (shortcut: O) captures End Time and opens/fills the event form.
+   - Also allow adding a single-point marker (Start Time only, duration = 0) or dragging directly on the waveform to create a region.
+   - Event fields: Event / Instrument Name, Category (selectable tag with color, e.g., Structure, Drums, Bass, Piano, Synth/Pad, Field Recording, FX, Other), Start Time, End Time, and Notes.
+   - Automatically calculate Duration (End - Start) and % of Track Length.
+   - Allow editing or deleting any event at any time, and allow overlapping events (multiple instruments playing at once).
+
+3. Output 1 — Arrangement Table:
+   - Columns: Event, Category (color badge), Start (mm:ss.s), End (mm:ss.s), Duration (mm:ss.s), Notes, and Actions (Play block, Edit, Delete).
+   - Clicking a row's Play button jumps to Start Time and optionally loops that block.
+   - Sortable by Start Time (default), Category, or Duration, plus a filter by Category.
+   - Export table as CSV and full project as JSON.
+
+4. Output 2 — Horizontal Bar Chart (Timeline):
+   - A horizontal Gantt-style bar chart spanning 0:00 to the full track duration on the X-axis, with each event (or grouped instrument lane) on the Y-axis.
+   - Each event renders as a color-coded horizontal bar positioned accurately from its Start Time to End Time, with the label inside or beside the bar.
+   - Include a live vertical playhead line synced to audio playback, hover tooltips showing exact Start/End/Duration/Notes, and click-on-bar to seek playback.
+   - Include a toggle between "One row per event" and "Group by Event/Instrument name" (so recurring appearances of the same instrument share one horizontal lane).
+   - Export the chart as a clean PNG image (with track title and time axis).
+
+Success Criteria to Verify:
+- Dropping a local audio file loads the waveform and plays smoothly.
+- Pressing I and O while listening logs an event that immediately appears in both the table and the horizontal bar chart.
+- Editing a start/end time updates duration, table order, and bar position live.
+- CSV export, JSON save/reload, and PNG chart export all work cleanly.
