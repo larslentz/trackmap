@@ -263,6 +263,12 @@ export default function Studio() {
     if (!ready || !wsRef.current) return;
     wsRef.current.setTime(Math.max(0, Math.min(duration, now() + d)));
   };
+  const pausePlayback = () => {
+    if (!ready || !wsRef.current) return;
+    wsRef.current.pause();
+    blockRef.current = null;
+    setPlayingId(null);
+  };
   const seekTo = (t: number) => {
     if (!ready || !wsRef.current) return;
     blockRef.current = null;
@@ -751,6 +757,28 @@ export default function Studio() {
                     <span className="tm-kbd">{b.k}</span>
                   </button>
                 ))}
+              </div>
+              <div className="mt-1.5 grid grid-cols-2 gap-1.5">
+                <button
+                  className="tm-btn justify-center"
+                  onClick={pausePlayback}
+                  disabled={!ready || !playing}
+                  title="Pause playback"
+                  data-testid="button-logger-pause"
+                >
+                  <Pause className="h-3.5 w-3.5" />
+                  Pause
+                </button>
+                <button
+                  className="tm-btn justify-center"
+                  onClick={() => skip(-5)}
+                  disabled={!ready}
+                  title="Skip back 5 seconds"
+                  data-testid="button-logger-skip-back"
+                >
+                  <SkipBack className="h-3.5 w-3.5" />
+                  Back 5s
+                </button>
               </div>
               <div className={`mt-3 flex items-center gap-2 rounded-md border px-3 py-2 text-[12px] transition-colors ${pendingIn !== null ? 'border-primary/60 bg-primary/10' : 'border-dashed border-border'}`} data-testid="status-pending-in">
                 <span className={`h-2 w-2 rounded-full ${pendingIn !== null ? 'bg-primary tm-pulse' : 'bg-muted-foreground/30'}`} />
