@@ -263,12 +263,6 @@ export default function Studio() {
     if (!ready || !wsRef.current) return;
     wsRef.current.setTime(Math.max(0, Math.min(duration, now() + d)));
   };
-  const pausePlayback = () => {
-    if (!ready || !wsRef.current) return;
-    wsRef.current.pause();
-    blockRef.current = null;
-    setPlayingId(null);
-  };
   const seekTo = (t: number) => {
     if (!ready || !wsRef.current) return;
     blockRef.current = null;
@@ -761,13 +755,13 @@ export default function Studio() {
               <div className="mt-1.5 grid grid-cols-2 gap-1.5">
                 <button
                   className="tm-btn justify-center"
-                  onClick={pausePlayback}
-                  disabled={!ready || !playing}
-                  title="Pause playback"
+                  onClick={togglePlay}
+                  disabled={!ready}
+                  title={playing ? 'Pause playback' : 'Start playback'}
                   data-testid="button-logger-pause"
                 >
-                  <Pause className="h-3.5 w-3.5" />
-                  Pause
+                  {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                  {playing ? 'Pause' : 'Play'}
                 </button>
                 <button
                   className="tm-btn justify-center"
