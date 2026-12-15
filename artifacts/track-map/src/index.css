@@ -141,7 +141,7 @@
   --chart-5: 270 100% 74%;
 
   --app-font-sans: 'Figtree', ui-sans-serif, sans-serif;
-  --app-font-serif: Georgia, serif;
+  --app-font-serif: 'Figtree', ui-sans-serif, sans-serif;
   --app-font-mono: 'Space Mono', ui-monospace, monospace;
   --radius: 0.375rem; /* 8px */
   --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0); /*replace with H S L */

@@ -40,6 +40,7 @@ import { EventTable } from '@/components/event-table';
 import { Timeline } from '@/components/timeline';
 import {
   CATEGORY_COLORS,
+  DEFAULT_PREFS,
   type TrackEvent,
   type TrackProject,
   type ViewPrefs,
@@ -79,6 +80,7 @@ export default function Studio() {
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [loopId, setLoopId] = useState<string | null>(null);
   const [confirmDel, setConfirmDel] = useState<TrackEvent | null>(null);
+  const [confirmRestart, setConfirmRestart] = useState(false);
   const [dragOver, setDragOver] = useState(false);
   const [demoLoading, setDemoLoading] = useState(false);
 
@@ -530,6 +532,35 @@ export default function Studio() {
   const names = useMemo(() => [...new Set(events.map((e) => e.name))].sort(), [events]);
   const hasProject = events.length > 0 || !!project.trackTitle;
   const needsAudio = !audioUrl && hasProject;
+
+  const restartApp = () => {
+    wsRef.current?.pause();
+    if (audioUrl?.startsWith('blob:')) URL.revokeObjectURL(audioUrl);
+    blockRef.current = null;
+    setAudioUrl(null);
+    setLoadedName(null);
+    setReady(false);
+    setPlaying(false);
+    setCur(0);
+    setPendingIn(null);
+    setDraft(null);
+    setPlayingId(null);
+    setLoopId(null);
+    setConfirmDel(null);
+    setConfirmRestart(false);
+    setProject(emptyProject());
+    setPrefsState(DEFAULT_PREFS);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    toast({ title: 'Session restarted', description: 'Ready for a new track.' });
+  };
+
+  const handleBrandClick = () => {
+    if (audioUrl || hasProject || draft || pendingIn !== null) {
+      setConfirmRestart(true);
+    } else {
+      restartApp();
+    }
+  };
   const stats = useMemo(() => {
     const cats = new Set(events.map((e) => e.category)).size;
     return { cats, points: events.filter((e) => e.endTime === e.startTime).length };
@@ -543,14 +574,20 @@ export default function Studio() {
       {/* header */}
       <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-3 px-4 py-2.5 lg:px-6">
-          <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={handleBrandClick}
+            title="Restart Track Map"
+            className="flex cursor-pointer items-center gap-2.5 rounded-md px-1 -ml-1 py-0.5 text-left transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            data-testid="button-restart-app"
+          >
             <div className="relative flex h-7 w-7 items-center justify-center rounded-[5px] bg-primary">
               <div className="flex items-end gap-[2px]">
                 {[6, 11, 8, 13].map((h, i) => <span key={i} className="w-[2.5px] rounded-[1px] bg-primary-foreground" style={{ height: h }} />)}
               </div>
             </div>
             <span className="text-[15px] font-extrabold tracking-tight">Track Map</span>
-          </div>
+          </button>
           <div className="mx-1 hidden h-5 w-px bg-border md:block" />
           <input
             className="min-w-0 flex-1 rounded-md border border-transparent bg-transparent px-2 py-1 text-[15px] font-semibold outline-none transition-colors placeholder:text-muted-foreground/60 hover:border-border focus:border-primary"
@@ -842,6 +879,23 @@ export default function Studio() {
             <AlertDialogCancel data-testid="button-cancel-delete">Keep</AlertDialogCancel>
             <AlertDialogAction className="bg-destructive text-destructive-foreground hover:bg-destructive/90" onClick={() => confirmDel && deleteEvent(confirmDel)} data-testid="button-confirm-delete">
               Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <AlertDialog open={confirmRestart} onOpenChange={setConfirmRestart}>
+        <AlertDialogContent className="border-border bg-popover">
+          <AlertDialogHeader>
+            <AlertDialogTitle>Restart Track Map?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This clears the loaded audio, current events, and view settings and starts a fresh session. Save a JSON backup first if you want to keep your work.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel data-testid="button-cancel-restart">Cancel</AlertDialogCancel>
+            <AlertDialogAction className="bg-destructive text-destructive-foreground hover:bg-destructive/90" onClick={restartApp} data-testid="button-confirm-restart">
+              Restart
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
