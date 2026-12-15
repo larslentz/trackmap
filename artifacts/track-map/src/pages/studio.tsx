@@ -654,7 +654,9 @@ export default function Studio() {
               ) : (
                 <>
                   <div>
-                    <h1 className="text-3xl font-extrabold tracking-tight md:text-[42px] md:leading-[1.05]">Drop a track. Chart every entrance.</h1>
+                    <h1 className="text-3xl font-extrabold tracking-tight md:text-[42px] md:leading-[1.05]">
+                      Drop a <span className="text-primary">track</span> and <span className="text-primary">map</span> the layers.
+                    </h1>
                     <p className="mx-auto mt-3 max-w-xl text-[15px] text-muted-foreground">
                       Listen, mark in and out points, and build an arrangement map of every instrument, section and texture. Audio never leaves this browser.
                     </p>
