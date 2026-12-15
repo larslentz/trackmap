@@ -7,6 +7,7 @@ A 100% client-side single-page studio web app for listening to local audio files
 - Managed workflow: `artifacts/track-map: web` (`pnpm --filter @workspace/track-map run dev`)
 - `pnpm --filter @workspace/track-map run typecheck` — TypeScript check for Track Map
 - `pnpm run typecheck` — full workspace typecheck
+- GitHub Pages deploys automatically on pushes to `main` through `.github/workflows/deploy-pages.yml`; the workflow builds the site under `/trackmap/` and deploys the Pages artifact.
 
 ## Stack
 
