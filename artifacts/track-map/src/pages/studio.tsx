@@ -588,6 +588,15 @@ export default function Studio() {
             </div>
             <span className="text-[15px] font-extrabold tracking-tight">Track Map</span>
           </button>
+          <a
+            href="https://sleekbio.com/larslentz"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="-ml-2 rounded-sm text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            aria-label="Lars Lentz website"
+          >
+            by Lars Lentz
+          </a>
           <div className="mx-1 hidden h-5 w-px bg-border md:block" />
           <input
             className="min-w-0 flex-1 rounded-md border border-transparent bg-transparent px-2 py-1 text-[15px] font-semibold outline-none transition-colors placeholder:text-muted-foreground/60 hover:border-border focus:border-primary"
